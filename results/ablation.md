@@ -5,7 +5,7 @@ Score = mean of all-case and contested-case (graphene, apoferritin) macro-F1 x 1
 | setting | model | all | contested | final |
 |---|---|---|---|---|
 | kit public baseline (rules from registration) | rules | 50.0 | 52.4 | 51.2 |
-| specimen only (most common origin, LOO) | - | 12.1 | 0.0 | 6.1 |
+| specimen only (most common origin, LOO) | - | 23.8 | 20.0 | 21.9 |
 | ALL techniques + specimen prior | lr | 83.5 | 69.4 | 76.5 |
 | ALL techniques, no specimen prior | lr | 80.0 | 69.4 | 74.7 |
 | ALL techniques + specimen prior | rf | 61.7 | 30.4 | 46.0 |

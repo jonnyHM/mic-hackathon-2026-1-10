@@ -107,18 +107,18 @@ def main():
     cases = load_cases(a.data)
     t0 = time.perf_counter()
     cache = Path(a.data) / f"features_n{a.frames or 5}.pkl"
-    if cache.exists() and not a.recompute:
-        feats, timing = pickle.loads(cache.read_bytes())
-    else:
-        feats, timing = [], {g: 0.0 for g in groups}
-        for c in cases:
+    # The cache always holds every feature group (also those the chosen model leaves out, e.g. intensity), because
+    # scripts.experiments and scripts.source_dose read it with all groups.
+    feats, timing = (pickle.loads(cache.read_bytes()) if cache.exists() and not a.recompute
+                     else ([{} for _ in cases], {}))
+    missing = [g for g in GROUPS if any(g not in f for f in feats)]
+    if missing:
+        for c, f in zip(cases, feats):
             F, s = load_series(a.data, c)
-            f = {}
-            for g in groups:
+            for g in missing:
                 t = time.perf_counter()
                 f.update(case_features(F, s, float(c["pixel_A"]), [g], n_frames=a.frames))
-                timing[g] += time.perf_counter() - t
-            feats.append(f)
+                timing[g] = timing.get(g, 0.0) + time.perf_counter() - t
         cache.write_bytes(pickle.dumps((feats, timing)))
     print(f"features: {time.perf_counter() - t0:.1f} s for {len(cases)} series")
     errs = {g: sum("_error" in f[g] for f in feats) for g in groups}
@@ -149,7 +149,7 @@ def main():
     pr = []
     for j, i in enumerate(dev):
         others = [cases[k]["origin"] for k in dev if k != i and cases[k]["specimen"] == spec[j]]
-        pr.append(max(set(others), key=others.count) if others else "sample")
+        pr.append(max(sorted(set(others)), key=others.count) if others else "sample")  # sorted: ties broken the same way every run
     rows.append(dict(setting="specimen only (most common origin, LOO)", model="-", **score(list(np.array(ORIGINS)[y]), pr, spec)))
 
     results = {}

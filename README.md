@@ -29,7 +29,7 @@ The method computes one group of features per image-analysis technique, so each 
 | kit public baseline (its `baseline.py`, run by us) | 51.2 | 50.0 | 52.4 |
 | ours: all techniques, logistic regression, specimen prior | **76.5** | 83.5 | 69.4 |
 | ours: same, no specimen prior | 74.7 | 80.0 | 69.4 |
-| ours: all techniques, random forest, specimen prior | 52.5 | 62.0 | 43.1 |
+| ours: all techniques, random forest, specimen prior | 46.0 | 61.7 | 30.4 |
 
 How far to trust the 76.5 (`results/stats.json`):
 - **Bootstrap over the dev cases:** 90 % interval 59.5-90.4.
@@ -54,7 +54,7 @@ Per-technique ablation: see `results/ablation.md`.
 
 "Not sure" output: split-conformal sets at 80 % target coverage.
 - Dev: leave-one-out coverage 0.83 with a mean set size 1.03.
-- Test: 4 of 60 cases get a set with more than one origin (`results/test_predictions_with_sets.csv`).
+- Test: 1 of 60 cases gets a set with more than one origin and 1 gets an empty set (`results/test_predictions_with_sets.csv`). The separate "not sure" flag (top probability below 0.6, round 2) marks 11 of 60.
 
 Test predictions (`results/predictions.csv`, the kit's submission format) come out as 25 instrument, 19 beam and 16 sample. The kit says the classes are balanced (20 each), so we probably over-call "instrument", the same failure the kit notes for its own baseline (our judgement).
 
@@ -186,8 +186,8 @@ Scripts: `scripts/simulate.py` (data), `scripts/cache_features.py`, `scripts/exp
 
 | threshold | 0 | 0.6 | 0.7 | 0.8 |
 |---|---|---|---|---|
-| dev cases kept | 30 | 24 | 17 | 13 |
-| accuracy on kept cases | 0.83 | 0.88 | 0.94 | 1.00 |
+| dev cases kept | 30 | 22 | 16 | 13 |
+| accuracy on kept cases | 0.83 | 0.86 | 0.88 | 1.00 |
 
 We flag cases below 0.6 as "not sure": 11 of the 60 test cases.
 
@@ -207,6 +207,14 @@ We flag cases below 0.6 as "not sure": 11 of the 60 test cases.
 **Submitted file:** `results/predictions.csv` (round-1 model, unchanged: 16 sample, 25 instrument, 19 beam). `results/round2/test_predictions.csv` adds probabilities, "not sure", artifact kind and onset frame for the same predictions.
 
 Re-run round 2:
+```bash
+# rebuild the submitted round-2 numbers from the saved feature table (seconds; needs the kit features from scripts.evaluate)
+cp results/round2/sim_features.csv.gz sim_features_submitted.csv.gz
+python -m scripts.experiments --sim-features sim_features_submitted.csv.gz
+```
+The submitted series were made with an earlier version of `scripts/simulate.py`, so simulating again draws different series. In our rerun from a clean clone (commands below), the model trained only on simulated series scored 59.8 instead of 64.4, and the other round-2 rows moved by up to 9.3 points (rule tree 58.0, kit + simulated at weight 1: 61.3, leave-one-specimen-out with simulated series 49.4). The spread between two simulated sets is therefore about 5 points.
+
+Simulate from scratch:
 ```bash
 git clone https://github.com/Advanced-EM/TEM-view.git /tmp/TEM-view && git -C /tmp/TEM-view checkout 54f8bba11a448ea0872020695580ede2923d27b8
 export KIT=/tmp/TEM-view-hackathon-2026 TEMVIEW_ROOT=/tmp/TEM-view      # Node.js >= 20 needed

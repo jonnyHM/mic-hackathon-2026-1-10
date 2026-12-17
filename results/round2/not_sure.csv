@@ -1,8 +1,8 @@
 model,threshold,kept,accuracy_kept
 round 1,0.0,30,0.833
-round 1,0.5,26,0.808
-round 1,0.6,24,0.875
-round 1,0.7,17,0.941
+round 1,0.5,27,0.815
+round 1,0.6,22,0.864
+round 1,0.7,16,0.875
 round 1,0.8,13,1.0
 1. sim only,0.0,30,0.7
 1. sim only,0.5,30,0.7

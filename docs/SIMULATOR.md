@@ -68,6 +68,9 @@ Labels, `params.jsonl` and stage logs are identical for the same seed. Frames of
 identical too. Beam damage in TEM-view is itself random, so the frames of beam series differ between runs (checked
 on 9 series, two runs). Poisson noise has its own generator per series, so a small difference in one image cannot
 shift the random stream of the following series.
+The 800 series behind the submitted round-2 results were made with an earlier version of this script; the current
+version draws different series for the same seeds, and a model trained on them scored 59.8 instead of 64.4 on the
+kit dev cases. `results/round2/sim_features.csv.gz` keeps the features of the submitted series.
 
 ## Limits
 - A model can learn this generator's signature instead of physics; the kit warns about the same risk for its data.

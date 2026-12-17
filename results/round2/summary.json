@@ -8,7 +8,7 @@
  "best": "round 1: LR on 29 kit dev cases (LOO)",
  "kind_acc_sim_cv": 0.7575,
  "onset_exact_sim_cv": 0.7126865671641791,
- "onset_within1_sim_cv": 0.9253731343283582,
+ "onset_within1_sim_cv": 0.9291044776119403,
  "test_counts": {
   "sample": 16,
   "instrument": 25,

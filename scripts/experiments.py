@@ -6,6 +6,14 @@ correction.
 
 Reads the feature caches (features_n5.pkl) written by scripts/evaluate.py (kit) and scripts/cache_features.py
 (each data/sim/part*). Every score is the kit's 'final' score on the 30 labelled kit dev cases.
+
+The submitted round-2 numbers come from the simulated series behind results/round2/sim_features.csv.gz. To rebuild them
+without simulating, pass that table (copy it first: the run rewrites it):
+
+    cp results/round2/sim_features.csv.gz sim_features_submitted.csv.gz
+    python -m scripts.experiments --sim-features sim_features_submitted.csv.gz
+
+A fresh simulation (scripts/simulate.py) draws different random series and gives somewhat different scores.
 """
 from __future__ import annotations
 
@@ -88,14 +96,25 @@ def main():
     ap.add_argument("--kit", default="data/kit")
     ap.add_argument("--sim", default="data/sim")
     ap.add_argument("--out", default="results/round2")
+    ap.add_argument("--sim-features", default=None,
+                    help="use a saved sim_features.csv.gz (already transformed) instead of data/sim feature caches")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     kc, kf = load(a.kit)
-    sims = [load(p) for p in sorted(Path(a.sim).glob("part*")) if (p / "features_n5.pkl").exists()]
-    sc_, sf = sum([s[0] for s in sims], []), sum([s[1] for s in sims], [])
-    cols = columns([kf, sf])
     dev = [i for i, c in enumerate(kc) if c["origin"]]; test = [i for i, c in enumerate(kc) if not c["origin"]]
-    Xk = to_X(kf, cols); Xs = to_X(sf, cols)
+    if a.sim_features:
+        import pandas as pd
+        d = pd.read_csv(a.sim_features)
+        cols = [tuple(c.split(":", 1)) for c in d.columns if ":" in c]
+        Xs = d[[f"{g}:{k}" for g, k in cols]].to_numpy(float)
+        sc_ = [dict(origin=r.origin, specimen=r.specimen, kind=r.kind, onset=None if pd.isna(r.onset) else int(r.onset))
+               for r in d.itertuples()]
+    else:
+        sims = [load(p) for p in sorted(Path(a.sim).glob("part*")) if (p / "features_n5.pkl").exists()]
+        sc_, sf = sum([s[0] for s in sims], []), sum([s[1] for s in sims], [])
+        cols = columns([kf, sf])
+        Xs = to_X(sf, cols)
+    Xk = to_X(kf, cols)
     yk = np.array([ORIGINS.index(kc[i]["origin"]) for i in dev]); Xd = Xk[dev]; Xt = Xk[test]
     spec = [kc[i]["specimen"] for i in dev]; spec_t = [kc[i]["specimen"] for i in test]
     ys = np.array([ORIGINS.index(c["origin"]) for c in sc_]); spec_s = [c["specimen"] for c in sc_]
