@@ -65,9 +65,9 @@ python -m scripts.cache_features data/sim/part1                                 
 
 ## Reproducibility
 Labels, `params.jsonl` and stage logs are identical for the same seed. The frames are not. Beam damage in TEM-view
-is itself random, so beam series differ between runs. In an independent rerun on a heavily loaded machine, the
-features of sample and instrument series also matched the first run for only 43-94 % of series per part; the cause
-was not found. Poisson noise has its own generator per series, so a difference in one series cannot shift the
+is itself random, so beam series differ between runs. Sample and instrument series are not fully repeatable
+either: in independent reruns with the same seeds, also on an idle machine, their features matched an earlier run
+for only 76-81 % of series (409 and 434 of 536); the cause was not found. Poisson noise has its own generator per series, so a difference in one series cannot shift the
 random stream of the following series.
 The 800 series behind the submitted round-2 results were made with an earlier version of this script;
 `results/round2/sim_features.csv.gz` keeps their features. Over three fresh runs of the current script, a model
