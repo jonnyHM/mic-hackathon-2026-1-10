@@ -33,9 +33,31 @@ import numpy as np
 KIT = Path(os.environ.get("KIT", "/tmp/TEM-view-hackathon-2026"))
 
 
+def _patch_once(tk):
+    """Apply the kit's TEM-view patch under a lock: several simulate processes started together would otherwise
+    patch the same checkout at the same time and all but one fail."""
+    import tempfile
+    import time
+    lock = Path(tempfile.gettempdir()) / "temview_kit_patch.lock"
+    t0 = time.time()
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except FileExistsError:
+            if time.time() - t0 > 120:  # left behind by a killed process
+                lock.unlink(missing_ok=True); t0 = time.time()
+            time.sleep(0.2)
+    try:
+        tk.temview_root()  # applies the patch if it is not applied yet
+    finally:
+        os.close(fd); lock.unlink(missing_ok=True)
+
+
 def connect():
     sys.path.insert(0, str(KIT / "kit"))
     import temview_kit as tk
+    _patch_once(tk)
     return tk.connect()
 
 

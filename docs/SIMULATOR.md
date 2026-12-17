@@ -64,17 +64,19 @@ python -m scripts.cache_features data/sim/part1                                 
 - Frames are simulated at 224 px, binned 2x2 to 112 px, scaled to the case's counts per pixel, then Poisson noise.
 
 ## Reproducibility
-Labels, `params.jsonl` and stage logs are identical for the same seed. Frames of sample and instrument series are
-identical too. Beam damage in TEM-view is itself random, so the frames of beam series differ between runs (checked
-on 9 series, two runs). Poisson noise has its own generator per series, so a small difference in one image cannot
-shift the random stream of the following series.
-The 800 series behind the submitted round-2 results were made with an earlier version of this script; the current
-version draws different series for the same seeds, and a model trained on them scored 59.8 instead of 64.4 on the
-kit dev cases. `results/round2/sim_features.csv.gz` keeps the features of the submitted series.
+Labels, `params.jsonl` and stage logs are identical for the same seed. The frames are not. Beam damage in TEM-view
+is itself random, so beam series differ between runs. In an independent rerun on a heavily loaded machine, the
+features of sample and instrument series also matched the first run for only 43-94 % of series per part; the cause
+was not found. Poisson noise has its own generator per series, so a difference in one series cannot shift the
+random stream of the following series.
+The 800 series behind the submitted round-2 results were made with an earlier version of this script;
+`results/round2/sim_features.csv.gz` keeps their features. Over three fresh runs of the current script, a model
+trained only on simulated series scored 54.2, 59.8 and 64.4 on the kit dev cases (submitted series: 64.4).
+Several `scripts.simulate` processes may start at once: the kit's TEM-view patch is applied under a lock, once.
 
 ## Limits
 - A model can learn this generator's signature instead of physics; the kit warns about the same risk for its data.
-  The 64.4 on kit cases is the check against that, and it is lower than our 76.5 leave-one-out on kit cases.
+  The 64.4 on kit cases (54-64 over fresh simulated sets) is the check against that, and it is lower than our 76.5 leave-one-out on kit cases.
 - The ranges of the changes are our guesses, chosen to be visible but not trivial.
 - TEM-view and the kit are "All Rights Reserved" (Roberto dos Reis). This script calls them; it does not copy
   them. We do not publish generated series as a dataset; `results/round2/sim_features.csv.gz` holds only our

@@ -80,14 +80,14 @@ Scripts: `scripts/simulate.py` (data), `scripts/cache_features.py`, `scripts/exp
 
 **3. Unlabelled test series:** using them for scaling and self-training lowers the score (64.8), so they are not used.
 
-**4. "Not sure":** abstaining when the top probability is below a threshold (round-1 model, dev leave-one-out):
+**4. "Not sure":** abstaining when the top probability is below a threshold (submitted model, dev leave-one-out, `results/dev_loo_predictions.csv`):
 
 | threshold | 0 | 0.6 | 0.7 | 0.8 |
 |---|---|---|---|---|
-| dev cases kept | 30 | 22 | 16 | 13 |
-| accuracy on kept cases | 0.83 | 0.86 | 0.88 | 1.00 |
+| dev cases kept | 30 | 24 | 17 | 13 |
+| accuracy on kept cases | 0.83 | 0.88 | 0.94 | 1.00 |
 
-We flag cases below 0.6 as "not sure": 11 of the 60 test cases.
+We flag cases below 0.6 as "not sure": 11 of the 60 test cases. These flags come from the round-2 logistic regression on all feature groups (intensity included, `results/round2/test_predictions.csv`); `results/round2/not_sure.csv` gives the same table for that model (30 / 22 / 16 / 13 dev cases kept, accuracy 0.83 / 0.86 / 0.88 / 1.00).
 
 **Polish:**
 - **Artifact kind and onset frame:** trained on the simulated series, where both are known.
@@ -110,13 +110,13 @@ Re-run round 2:
 cp results/round2/sim_features.csv.gz sim_features_submitted.csv.gz
 python -m scripts.experiments --sim-features sim_features_submitted.csv.gz
 ```
-The submitted series were made with an earlier version of `scripts/simulate.py`, so simulating again draws different series. In our rerun from a clean clone (commands below), the model trained only on simulated series scored 59.8 instead of 64.4, and the other round-2 rows moved by up to 9.3 points (rule tree 58.0, kit + simulated at weight 1: 61.3, leave-one-specimen-out with simulated series 49.4). The spread between two simulated sets is therefore about 5 points.
+The submitted series were made with an earlier version of `scripts/simulate.py`, and simulating again does not give the same series twice (see `docs/SIMULATOR.md`, Reproducibility). Over three from-scratch runs (one by us, two by an independent tester), the model trained only on simulated series scored 54.2, 59.8 and 64.4. In two of them, the rule tree scored 58.0 and 64.3 and kit + simulated at weight 1 scored 61.3 and 59.8; leave-one-specimen-out with simulated series gave 49.4 both times. In one fresh run the kind model's origin score (66.4 with the submitted series) was 55.6. Treat the round-2 numbers as one draw with a spread of about 10 points.
 
 Simulate from scratch:
 ```bash
 git clone https://github.com/Advanced-EM/TEM-view.git /tmp/TEM-view && git -C /tmp/TEM-view checkout 54f8bba11a448ea0872020695580ede2923d27b8
 export KIT=/tmp/TEM-view-hackathon-2026 TEMVIEW_ROOT=/tmp/TEM-view      # Node.js >= 20 needed
-for s in 1 2 3 4; do python -m scripts.simulate --n 200 --seed $s --out data/sim/part$s & done; wait   # ~6 min
+for s in 1 2 3 4; do python -m scripts.simulate --n 200 --seed $s --out data/sim/part$s & done; wait   # ~6 min; check that every part has cases.csv
 for s in 1 2 3 4; do python -m scripts.cache_features data/sim/part$s; done                             # ~5 min each
 python -m scripts.experiments
 ```

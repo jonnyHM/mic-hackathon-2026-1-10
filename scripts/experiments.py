@@ -110,7 +110,16 @@ def main():
         sc_ = [dict(origin=r.origin, specimen=r.specimen, kind=r.kind, onset=None if pd.isna(r.onset) else int(r.onset))
                for r in d.itertuples()]
     else:
-        sims = [load(p) for p in sorted(Path(a.sim).glob("part*")) if (p / "features_n5.pkl").exists()]
+        parts = sorted(Path(a.sim).glob("part*"))
+        missing = [str(p) for p in parts if not (p / "features_n5.pkl").exists()]
+        if not parts or missing:
+            raise SystemExit(f"simulated features missing in {missing or a.sim}: run scripts.simulate and "
+                             "scripts.cache_features for every part first (or pass --sim-features)")
+        sims = [load(p) for p in parts]
+        n = sum(len(s[0]) for s in sims)
+        print(f"using {n} simulated series from {len(parts)} parts")
+        if n != 800:
+            print(f"WARNING: the documented round 2 uses 800 simulated series, found {n}")
         sc_, sf = sum([s[0] for s in sims], []), sum([s[1] for s in sims], [])
         cols = columns([kf, sf])
         Xs = to_X(sf, cols)
