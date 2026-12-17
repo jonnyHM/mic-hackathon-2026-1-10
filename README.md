@@ -1,6 +1,6 @@
 # TRACE (TEM Root-cause Attribution of Change Events): sample, instrument or beam? (Machine Learning for Microscopy Hackathon 3, problem 1.10)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jonnyHM/mic-hackathon-2026-1-10/blob/main/notebooks/quickstart_colab.ipynb) Quick start: `notebooks/quickstart_colab.ipynb` downloads the kit data, computes the features and reproduces the 76.5 vs 51.2 result in about 3 minutes on 2 central processing unit (CPU) cores (no graphics processing unit, GPU). To run it on your own computer instead: [three commands](#run-it-on-your-own-computer).
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jonnyHM/mic-hackathon-2026-1-10/blob/main/notebooks/quickstart_colab.ipynb) Quick start: `notebooks/quickstart_colab.ipynb` downloads the kit data, computes the features and reproduces the 76.5 vs 51.2 result in about 3 minutes on 2 central processing unit (CPU) cores (no graphics processing unit, GPU). To run it on your own computer instead: [three commands](#run-it-on-your-own-computer). All details (method, training, every result, limits, reproduction): [docs/DETAILS.md](docs/DETAILS.md).
 
 Team: Jonathan Hadji-Minaglou, Benjamin Rotonnelli, Mohamed Lahouij, Heba Elmaghrabi.
 
