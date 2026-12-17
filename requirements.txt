@@ -1,0 +1,11 @@
+# challenge 1.10 (sample, instrument or beam?). Versions as installed and run on 2026-12-16, Python 3.13.
+numpy==2.5.5
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+scikit-learn==1.10.0
+openpiv==0.27.1
+pandas==3.0.5
+matplotlib==3.11.2
+# only for the 'unet' feature group (small displacement network in models/displacement_net.pt); the group is skipped without it
+torch==2.15.0
+joblib==1.6.0

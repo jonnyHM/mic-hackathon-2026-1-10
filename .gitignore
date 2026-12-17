@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.env
+# the TEM-view kit and its data are "All Rights Reserved" (Roberto dos Reis): fetched by scripts/get_data.sh, never committed
+data/
+*.npz
+*.pkl
+*.pt

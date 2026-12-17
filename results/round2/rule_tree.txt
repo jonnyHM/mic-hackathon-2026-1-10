@@ -1,0 +1,21 @@
+Features are sign(x)*log(1+|x|) of the values in tem_origin/features.py.
+
+|--- poisson:chi_cons_max <= 2.06
+|   |--- zncc:z_drop_total <= 0.03
+|   |   |--- kalman:kal_nu_last <= 0.41
+|   |   |   |--- class: sample
+|   |   |--- kalman:kal_nu_last >  0.41
+|   |   |   |--- class: sample
+|   |--- zncc:z_drop_total >  0.03
+|   |   |--- zncc:z_drop_share <= 0.55
+|   |   |   |--- class: beam
+|   |   |--- zncc:z_drop_share >  0.55
+|   |   |   |--- class: instrument
+|--- poisson:chi_cons_max >  2.06
+|   |--- piv:piv_spread <= 2.18
+|   |   |--- fmellin:fm_resp_min <= 0.64
+|   |   |   |--- class: instrument
+|   |   |--- fmellin:fm_resp_min >  0.64
+|   |   |   |--- class: sample
+|   |--- piv:piv_spread >  2.18
+|   |   |--- class: beam

@@ -1,0 +1,312 @@
+{
+ "all groups": {
+  "reference": {
+   "all": 83.5,
+   "contested": 69.4,
+   "final": 76.5
+  },
+  "dim_0pct_per_frame": {
+   "score": {
+    "all": 83.5,
+    "contested": 69.4,
+    "final": 76.5
+   },
+   "n_flips": 0,
+   "flips": []
+  },
+  "dim_2pct_per_frame": {
+   "score": {
+    "all": 37.6,
+    "contested": 14.8,
+    "final": 26.2
+   },
+   "n_flips": 17,
+   "flips": [
+    {
+     "case": "case-001",
+     "truth": "beam",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-003",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-004",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-009",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-014",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-025",
+     "truth": "beam",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-026",
+     "truth": "beam",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-050",
+     "truth": "beam",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-051",
+     "truth": "beam",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-055",
+     "truth": "instrument",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-060",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-062",
+     "truth": "beam",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-067",
+     "truth": "instrument",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-070",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-076",
+     "truth": "sample",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-077",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-085",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    }
+   ]
+  },
+  "dim_5pct_per_frame": {
+   "score": {
+    "all": 37.6,
+    "contested": 14.8,
+    "final": 26.2
+   },
+   "n_flips": 17,
+   "flips": [
+    {
+     "case": "case-001",
+     "truth": "beam",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-003",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-004",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-009",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-014",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-025",
+     "truth": "beam",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-026",
+     "truth": "beam",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-050",
+     "truth": "beam",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-051",
+     "truth": "beam",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-055",
+     "truth": "instrument",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-060",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-062",
+     "truth": "beam",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-067",
+     "truth": "instrument",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-070",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-076",
+     "truth": "sample",
+     "before": "beam",
+     "after": "instrument"
+    },
+    {
+     "case": "case-077",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    },
+    {
+     "case": "case-085",
+     "truth": "sample",
+     "before": "sample",
+     "after": "instrument"
+    }
+   ]
+  },
+  "with_dose_features": {
+   "all": 80.0,
+   "contested": 60.2,
+   "final": 70.1
+  }
+ },
+ "without intensity group": {
+  "reference": {
+   "all": 83.5,
+   "contested": 69.4,
+   "final": 76.5
+  },
+  "dim_0pct_per_frame": {
+   "score": {
+    "all": 83.5,
+    "contested": 69.4,
+    "final": 76.5
+   },
+   "n_flips": 0,
+   "flips": []
+  },
+  "dim_2pct_per_frame": {
+   "score": {
+    "all": 80.4,
+    "contested": 64.1,
+    "final": 72.2
+   },
+   "n_flips": 1,
+   "flips": [
+    {
+     "case": "case-001",
+     "truth": "beam",
+     "before": "beam",
+     "after": "sample"
+    }
+   ]
+  },
+  "dim_5pct_per_frame": {
+   "score": {
+    "all": 76.5,
+    "contested": 59.9,
+    "final": 68.2
+   },
+   "n_flips": 3,
+   "flips": [
+    {
+     "case": "case-017",
+     "truth": "instrument",
+     "before": "instrument",
+     "after": "sample"
+    },
+    {
+     "case": "case-055",
+     "truth": "instrument",
+     "before": "sample",
+     "after": "beam"
+    },
+    {
+     "case": "case-085",
+     "truth": "sample",
+     "before": "sample",
+     "after": "beam"
+    }
+   ]
+  },
+  "with_dose_features": {
+   "all": 83.5,
+   "contested": 69.4,
+   "final": 76.5
+  }
+ }
+}

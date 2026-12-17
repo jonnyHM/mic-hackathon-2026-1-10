@@ -1,0 +1,75 @@
+setting,model,all,contested,final
+kit public baseline (rules from registration),rules,50.0,52.4,51.2
+"specimen only (most common origin, LOO)",-,12.1,0.0,6.1
+ALL techniques + specimen prior,lr,83.5,69.4,76.5
+"ALL techniques, no specimen prior",lr,80.0,69.4,74.7
+only poisson,lr,56.6,35.4,46.0
+all minus poisson,lr,80.1,63.1,71.6
+only cusum,lr,72.9,58.0,65.4
+all minus cusum,lr,62.4,38.4,50.4
+only zncc,lr,63.2,43.3,53.2
+all minus zncc,lr,73.8,64.1,69.0
+only icgn,lr,69.8,49.7,59.7
+all minus icgn,lr,73.7,50.0,61.8
+only dis,lr,40.5,22.2,31.4
+all minus dis,lr,83.5,69.4,76.5
+only piv,lr,56.0,25.9,41.0
+all minus piv,lr,83.5,69.4,76.5
+only fft,lr,46.0,13.9,29.9
+all minus fft,lr,80.0,69.4,74.7
+only fmellin,lr,60.4,35.0,47.7
+all minus fmellin,lr,76.8,55.0,65.9
+only dots,lr,45.9,28.9,37.4
+all minus dots,lr,80.1,63.1,71.6
+only edges,lr,42.3,23.7,33.0
+all minus edges,lr,76.6,57.1,66.8
+only clahe,lr,50.6,31.8,41.2
+all minus clahe,lr,83.5,69.4,76.5
+only detector,lr,54.7,49.6,52.2
+all minus detector,lr,76.9,63.1,70.0
+only kalman,lr,49.3,29.1,39.2
+all minus kalman,lr,80.1,63.1,71.6
+only gp,lr,34.8,22.2,28.5
+all minus gp,lr,80.0,60.2,70.1
+only rowscan,lr,51.9,27.9,39.9
+all minus rowscan,lr,80.1,63.1,71.6
+only unet,lr,56.6,44.4,50.5
+all minus unet,lr,83.5,69.4,76.5
+only drift,lr,60.1,38.9,49.5
+all minus drift,lr,83.3,61.4,72.3
+ALL techniques + specimen prior,rf,61.7,30.4,46.0
+"ALL techniques, no specimen prior",rf,61.7,30.4,46.0
+only poisson,rf,53.6,52.2,52.9
+all minus poisson,rf,65.7,43.1,54.4
+only cusum,rf,57.3,35.4,46.3
+all minus cusum,rf,58.2,30.4,44.3
+only zncc,rf,59.9,42.1,51.0
+all minus zncc,rf,64.4,34.6,49.5
+only icgn,rf,70.0,46.7,58.3
+all minus icgn,rf,58.3,31.9,45.1
+only dis,rf,40.9,28.6,34.7
+all minus dis,rf,61.7,30.4,46.0
+only piv,rf,63.1,31.5,47.3
+all minus piv,rf,61.7,30.4,46.0
+only fft,rf,42.7,16.2,29.5
+all minus fft,rf,62.8,38.4,50.6
+only fmellin,rf,44.0,21.7,32.8
+all minus fmellin,rf,65.7,43.1,54.4
+only dots,rf,56.8,25.5,41.1
+all minus dots,rf,65.7,43.1,54.4
+only edges,rf,57.7,43.6,50.7
+all minus edges,rf,60.9,34.6,47.8
+only clahe,rf,53.5,17.8,35.6
+all minus clahe,rf,60.9,34.6,47.8
+only detector,rf,50.6,31.5,41.1
+all minus detector,rf,68.5,48.0,58.2
+only kalman,rf,48.0,28.6,38.3
+all minus kalman,rf,65.7,52.4,59.0
+only gp,rf,42.3,46.4,44.4
+all minus gp,rf,64.4,34.6,49.5
+only rowscan,rf,54.3,28.1,41.2
+all minus rowscan,rf,69.4,52.4,60.9
+only unet,rf,62.9,53.8,58.4
+all minus unet,rf,62.0,43.1,52.5
+only drift,rf,56.8,28.8,42.8
+all minus drift,rf,68.5,48.0,58.2

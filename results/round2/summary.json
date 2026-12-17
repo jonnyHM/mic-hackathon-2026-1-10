@@ -1,0 +1,18 @@
+{
+ "n_sim": 800,
+ "sim_by_origin": {
+  "sample": 268,
+  "instrument": 268,
+  "beam": 264
+ },
+ "best": "round 1: LR on 29 kit dev cases (LOO)",
+ "kind_acc_sim_cv": 0.7575,
+ "onset_exact_sim_cv": 0.7126865671641791,
+ "onset_within1_sim_cv": 0.9253731343283582,
+ "test_counts": {
+  "sample": 16,
+  "instrument": 25,
+  "beam": 19
+ },
+ "test_not_sure": 11
+}

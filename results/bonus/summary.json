@@ -1,0 +1,47 @@
+{
+ "kind_model_trained_on": "800 of our generated series",
+ "kit_dev_origin_from_kind": {
+  "all": 72.9,
+  "contested": 59.8,
+  "final": 66.4
+ },
+ "kit_dev_origin_from_kind_accuracy": 0.7333333333333333,
+ "kit_dev_instrument_kinds": {
+  "sample": 1,
+  "focus": 3,
+  "astigmatism": 4,
+  "drift": 0,
+  "detector": 2,
+  "damage": 0
+ },
+ "kit_dev_instrument_called_instrument": 9,
+ "onset_scored_on_kit": false,
+ "kit_dev_instrument_onset_agrees_with_largest_step": "3/10",
+ "sim_largest_step_rule_exact": 0.5666666666666667,
+ "sim_rule_n": 90,
+ "sim_model_onset_exact_same_series": 0.7777777777777778,
+ "sim_model_agrees_with_largest_step": 0.6,
+ "sim_clean_jump_n": 55,
+ "sim_clean_jump_rule_exact": 0.7454545454545455,
+ "sim_clean_jump_model_exact": 0.8181818181818182,
+ "sim_clean_jump_model_within1": 0.9818181818181818,
+ "kit_dev_clean_jump_n": 4,
+ "kit_dev_clean_jump_model_minus_jump_frame": [
+  -1,
+  -2,
+  0,
+  0
+ ],
+ "kit_dev_onset_predictions": {
+  "case-011": 2,
+  "case-017": 1,
+  "case-020": 2,
+  "case-021": 1,
+  "case-045": 1,
+  "case-048": 2,
+  "case-055": 3,
+  "case-067": 3,
+  "case-073": 2,
+  "case-079": 4
+ }
+}

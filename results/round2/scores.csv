@@ -1,0 +1,12 @@
+setting,all,contested,final,note
+round 1: LR on 29 kit dev cases (LOO),83.5,69.4,76.5,
+"1. train on our 800 simulated series only, test on 30 kit dev",68.9,59.8,64.4,no kit label used: a true held-out score
+1. LOO: 29 kit dev + 800 simulated (weight 0.1),66.6,52.1,59.4,
+1. LOO: 29 kit dev + 800 simulated (weight 0.3),63.8,47.1,55.4,
+1. LOO: 29 kit dev + 800 simulated (weight 1.0),66.9,53.5,60.2,
+"(sim only, 5-fold CV on simulated series)",82.1,75.3,78.7,our own data
+"2. leave-one-specimen-out, train kit dev of other specimens",70.3,43.6,57.0,
+"2. leave-one-specimen-out, train kit dev + sim of other specimens",62.4,46.4,54.4,
+3. LOO with scaling on dev + 60 unlabelled test and self-training (p > 0.8),73.5,56.1,64.8,
+polish: round 1 + balanced assignment (10/10/10),76.7,54.0,65.3,
+"polish: rule tree depth 3 (kit dev + sim), LOO",58.7,38.7,48.7,

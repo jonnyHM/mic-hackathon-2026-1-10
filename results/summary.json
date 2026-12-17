@@ -1,0 +1,46 @@
+{
+ "best_model": "lr",
+ "dev_loo": {
+  "all": 83.5,
+  "contested": 69.4,
+  "final": 76.5
+ },
+ "conformal_alpha": 0.2,
+ "conformal_coverage_loo": 0.8333333333333334,
+ "mean_set_size": 1.0333333333333334,
+ "feature_seconds": {
+  "intensity": 5.012508077999925,
+  "poisson": 4.570830908000033,
+  "cusum": 4.90438186500009,
+  "zncc": 4.267129410999814,
+  "icgn": 14.28748414000004,
+  "dis": 4.950404511999956,
+  "piv": 7.754509395999939,
+  "fft": 4.681575763999909,
+  "fmellin": 4.481249183000131,
+  "dots": 4.377310820999952,
+  "edges": 4.432901546000075,
+  "clahe": 4.431887569000089,
+  "detector": 4.4321134670001285,
+  "kalman": 4.212873906999896,
+  "gp": 11.941013263999942,
+  "rowscan": 7.350565476000078,
+  "unet": 43.73931173100007,
+  "drift": 4.635248796999832
+ },
+ "n_features": 63,
+ "top_features": [
+  "fft:ps_change_share",
+  "icgn:ic_z_drop",
+  "edges:edge_step_share",
+  "gp:gp_ls",
+  "detector:det_col_rise",
+  "cusum:cus_last_over_max",
+  "fft:ps_peak_drop",
+  "cusum:cus_onset",
+  "zncc:z_drop_share",
+  "cusum:cus_share",
+  "poisson:chi_first_last",
+  "fmellin:fm_rot"
+ ]
+}
